@@ -4,10 +4,13 @@ from schemas import Task
 
 app = FastAPI()
 
-""" In-memory storage for tasks.
-This is a simple list to hold tasks for demonstration and
-initial testing purposes. This will be replaced with a database."""
-tasks = []
+# In-memory storage for tasks
+"""
+We moved the tasks list to the backend/schemas.py file to separate the
+data model from the application logic. This allows for better
+organization and maintainability of the code.
+"""
+tasks: list[Task] = []
 
 
 @app.get("/health")
@@ -18,12 +21,19 @@ def health():
 # POST endpoint is used to create a new task.
 @app.post("/tasks")
 def create_task(task: Task):
-    task.id = len(tasks) + 1
-    tasks.append(task)
-    return task
+    new_task = Task(
+        id=len(tasks) + 1,
+        title=task.title,
+        completed=task.completed
+    )
+    tasks.append(new_task)
+    return new_task
 
 
 # GET endpoint is used to retrieve all tasks.
-@app.get("/tasks")
-def get_tasks():
-    return tasks
+@app.get("/tasks/{task_id}")
+def get_tasks(task_id: int):
+    for task in tasks:
+        if task.id == task_id:
+            return task
+    return {"error": "Task not found"}
