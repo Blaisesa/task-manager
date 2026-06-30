@@ -31,8 +31,14 @@ def create_task(task: Task):
 
 
 # GET endpoint is used to retrieve all tasks.
+@app.get("/tasks")
+def get_tasks():
+    return tasks
+
+
+# GET endpoint is used to retrieve a specific task by its ID.
 @app.get("/tasks/{task_id}")
-def get_tasks(task_id: int):
+def get_task(task_id: int):
     for task in tasks:
         if task.id == task_id:
             return task
