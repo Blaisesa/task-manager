@@ -42,7 +42,8 @@ def get_task(task_id: int):
     for task in tasks:
         if task.id == task_id:
             return task
-    return {"error": "Task not found"}
+    # 404 Not Found response if the task with the given ID does not exist
+    return HTTPException(status_code=404, detail="Task not found")
 
 
 # PUT endpoint is used to update a specific task by its ID.
@@ -53,6 +54,7 @@ def update_task(task_id: int, updated_task: Task):
             updated_task.id = task_id  # Ensure the ID remains the same
             tasks[index] = updated_task
             return updated_task
+        # 404 Not Found response if the task with the given ID does not exist
         return HTTPException(status_code=404, detail="Task not found")
 
 
@@ -63,4 +65,5 @@ def delete_task(task_id: int):
         if task.id == task_id:
             deleted_task = tasks.pop(index)
             return deleted_task
+    # 404 Not Found response if the task with the given ID does not exist
     return HTTPException(status_code=404, detail="Task not found")
