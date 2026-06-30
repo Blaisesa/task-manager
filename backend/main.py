@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from schemas import Task
 
 
 app = FastAPI()
@@ -16,8 +17,8 @@ def health():
 
 # POST endpoint is used to create a new task.
 @app.post("/tasks")
-def create_task(task: dict):
-    task["id"] = len(tasks) + 1
+def create_task(task: Task):
+    task.id = len(tasks) + 1
     tasks.append(task)
     return task
 
